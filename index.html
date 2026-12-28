@@ -348,7 +348,7 @@ a{color:inherit;text-decoration:none}
 .final-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,100px);align-items:center}
 .final .h2{font-size:clamp(38px,min(5vw,8.6vh),84px)}
 .logo-stage{position:relative;padding:clamp(18px,2.6vw,36px)}
-.logo-stage .signoff{width:100%;margin:0;transform:scale(1.2);opacity:0;transition:transform 1.8s var(--ease) .2s,opacity .8s ease .2s}
+.logo-stage .signoff{width:100%;height:auto;margin:0;transform:scale(1.2);opacity:0;transition:transform 1.8s var(--ease) .2s,opacity .8s ease .2s}
 .final.in .signoff{transform:none;opacity:1}
 .final.in .signoff .sl{transform:none}.final.in .signoff .wmk{opacity:1}
 .vf{position:absolute;width:30px;height:30px;border:2px solid var(--coral);opacity:0;transition:transform 1.2s var(--ease) 1s,opacity .6s ease 1s}
@@ -590,7 +590,7 @@ a{color:inherit;text-decoration:none}
       <div class="mailtxt rv d4" id="mailtxt"></div>
     </div>
     <div class="logo-stage">
-      <img class="signoff" src="assets/brand/qlio-logo-gold-dark.png" alt="Qlio">
+      <img class="signoff" src="assets/brand/qlio-logo-gold-dark.png" width="1200" height="989" alt="Qlio">
       <span class="vf vtl"></span><span class="vf vtr"></span><span class="vf vbl"></span><span class="vf vbr"></span>
     </div>
   </div></div>
@@ -749,6 +749,7 @@ function fit(){
     inner.style.setProperty('--fit', 1);
     const cs = getComputedStyle(s);
     const avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - ($('.foot', s)?.offsetHeight || 0) - ($('.bands', s) ? s.clientHeight * .2 : 0);
+    inner.style.marginBottom = innerWidth <= 1000 ? ($('.foot', s)?.offsetHeight || 0) + 'px' : '';   /* centre above the footer */
     const h = inner.scrollHeight;
     inner.style.setProperty('--fit', Math.min(1, avail / h).toFixed(3));
   });
@@ -834,7 +835,7 @@ $$('[data-go]').forEach(a => a.addEventListener('click', e => {
 scenes.forEach((s, i) => activate(s, i === 0));
 scenes[0].classList.add('active');
 setBeat(0, true);
-fit(); addEventListener('resize', fit);
+fit(); addEventListener('resize', fit); addEventListener('load', fit);   /* refit once images have their real height */
 document.fonts && document.fonts.ready.then(fit);
 const h = location.hash.slice(1);
 const start = h ? scenes.findIndex((s, i) => s.id === h || 'scene-' + (i + 1) === h) : 0;
